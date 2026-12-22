@@ -52,7 +52,7 @@ func runScan(o scanOptions) ([]int, error) {
 				if err != nil {
 					continue
 				}
-				conn.Close()
+				_ = conn.Close()
 				mu.Lock()
 				open = append(open, port)
 				mu.Unlock()

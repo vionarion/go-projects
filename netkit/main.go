@@ -28,7 +28,7 @@ func main() {
 		end := scanCmd.Int("end", 1024, "Last port in range")
 		workers := scanCmd.Int("workers", 200, "Number of concurrent workers")
 		timeoutMs := scanCmd.Int("timeout", 500, "Per-port connect timeout in ms")
-		scanCmd.Parse(os.Args[2:])
+		_ = scanCmd.Parse(os.Args[2:])
 
 		opts := scanOptions{
 			target:  *target,
@@ -54,7 +54,7 @@ func main() {
 		bigfilesCmd := flag.NewFlagSet("bigfiles", flag.ExitOnError)
 		root := bigfilesCmd.String("root", ".", "Directory to scan")
 		top := bigfilesCmd.Int("top", 10, "Number of largest files to show")
-		bigfilesCmd.Parse(os.Args[2:])
+		_ = bigfilesCmd.Parse(os.Args[2:])
 
 		if err := runBigfiles(*root, *top); err != nil {
 			fmt.Fprintf(os.Stderr, "Error: %v\n", err)
