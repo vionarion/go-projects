@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        project: [url-shortener, simple-web, word-game]
+        project: [url-shortener, simple-web, word-game, netkit]
     defaults:
       run:
         working-directory: ${{ matrix.project }}
@@ -28,7 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        project: [url-shortener, simple-web, word-game]
+        project: [url-shortener, simple-web, word-game, netkit]
     defaults:
       run:
         working-directory: ${{ matrix.project }}

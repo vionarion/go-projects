@@ -19,6 +19,7 @@ Vault Secrets Operator and rotates without downtime.
 | [simple-web](simple-web/) | JSON API on `net/http` only (Go 1.22+ method routing), concurrency-safe in-memory storage |
 | [word-game](word-game/) | CLI helper for a word party game: random letter + 4 distinct categories |
 | [netkit](netkit/) | CLI with sysinfo and a concurrent TCP port scanner, standard library only |
+| [audio-extractor](audio-extractor/) | CLI that extracts audio from video and cuts segments with ffmpeg (needs `ffmpeg`; its tests are not run in CI) |
 
 ## Quick start
 
@@ -30,4 +31,4 @@ cd netkit && go run . sysinfo
 ```
 
 Each project is a separate Go module, so it can be built and tested on its own.
-Secrets live only in local `.env` files, which are ignored by git.
+Secrets are never committed: local `.env` files are ignored by git and gitleaks runs in CI.
